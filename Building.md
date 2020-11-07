@@ -19,7 +19,29 @@ Make sure you pull this repository with dependencies `git submodule update --ini
     * Usually `C:\msys64\mingw64\bin`
 3. Open your favorite terminal (could be within visual studio code) pointing to this repo folder
 4. Run those commands:
-    1. `mkdir build`
-    2. `cd build`
-    3. `cmake -G Ninja -DCMAKE_BUILD_TYPE=Debug ..`
-    4. `ninja format; ninja cbl`
+    ```
+    mkdir build
+    cd build
+    cmake -G Ninja -DCMAKE_BUILD_TYPE=Debug ..
+    ninja format; ninja cbl
+    ```
+
+#### WASM build
+
+Use a `mingw64.exe` terminal for this.
+
+1. Clone: https://github.com/emscripten-core/emsdk.git
+
+2. Run:
+    ```
+    ./emsdk install latest
+    ./emsdk activate latest
+    source emsdk_env.sh
+    ```
+3. Go back to chainblocks directory and run:
+    ```
+    mkdir build-wasm
+    cd build-wasm
+    cmake -G Ninja -DCMAKE_BUILD_TYPE=Debug -DCMAKE_TOOLCHAIN_FILE=$EMSDK/upstream/emscripten/cmake/Modules/Platform/Emscripten.cmake ..
+    ninja format; ninja cbl
+    ```
