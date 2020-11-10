@@ -22,7 +22,7 @@ Make sure you pull this repository with dependencies `git submodule update --ini
     ```
     mkdir build
     cd build
-    cmake -G Ninja -DCMAKE_BUILD_TYPE=Debug ..
+    cmake -G Ninja -DCMAKE_BUILD_TYPE=Debug -DCMAKE_EXPORT_COMPILE_COMMANDS=1 ..
     ninja format; ninja cbl
     ```
 
