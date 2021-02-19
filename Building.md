@@ -13,6 +13,8 @@
 
 Make sure you pull this repository with dependencies `git submodule update --init --recursive`
 
+Make sure to use gnu toolchain for rust with `rustup default stable-x86_64-pc-windows-gnu`
+
 1. Open mingw prompt (use `mingw64.exe` from msys2 folder), run those commands:
     1. `pacman -Syu --noconfirm` - to do a full update, you might have to reopen the prompt window
     2. `pacman -S --needed --noconfirm base-devel mingw-w64-x86_64-toolchain mingw-w64-x86_64-cmake mingw-w64-x86_64-boost mingw-w64-x86_64-ninja mingw-w64-x86_64-clang mingw-w64-x86_64-lld` - to install dependencies
