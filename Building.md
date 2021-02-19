@@ -5,6 +5,7 @@
 ### Requirements
 
 * msys2 - https://www.msys2.org/
+* rust - gnu toolchain
 
 ### Instructions
 
