@@ -46,5 +46,5 @@ Use a `mingw64.exe` terminal for this.
     mkdir build-wasm
     cd build-wasm
     cmake -G Ninja -DCMAKE_BUILD_TYPE=Debug -DCMAKE_TOOLCHAIN_FILE=$EMSDK/upstream/emscripten/cmake/Modules/Platform/Emscripten.cmake ..
-    ninja format; ninja cbl
+    ninja format; ninja rust_blocks; ninja cbl
     ```
