@@ -51,7 +51,7 @@ Basically load, define the chain/s, attach them to a node and kick off the runti
 ```clojure
 ; define a node
 (defnode main)
-; define a simple hello world looped chain
+; define a simple counter looped chain
 (defloop counter
   ; Setup runs only once at chain start
   (Setup
@@ -96,12 +96,15 @@ Showing how we mix the Clojure-like language as a template language
 ```clojure
 ; define a node
 (defnode main)
-; define a simple hello world looped chain
+; define a counter template
 (defn make-counter [start]
+  ; this time we use the Chain symbol as we want to make a function
   (Chain
+   ; customize the chain's name
    (str "counter-" start) :Looped
    ; Setup runs only once at chain start
    (Setup
+    ; set start with the start function argument
     start >= .counter)
    ; get counter variable and print
    .counter (Log)
@@ -111,8 +114,10 @@ Showing how we mix the Clojure-like language as a template language
    ; so the value will be before increment
    ; if we wanted to pick up the increment uncomment the next line
    ; .counter
+   ; also at chain definition time compute the end value
+   ; (+) is not a block, it will be evaluated only once when composing the chain
    (When (Is (+ start 10)) (Stop))))
-; schedule the chain for exection
+; schedule 2 chains for exection
 (schedule main (make-counter 0))
 (schedule main (make-counter 10))
 ; run the node at 1 second intervals
