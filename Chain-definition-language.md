@@ -127,6 +127,7 @@ Showing how we mix the Clojure-like language as a template language
 **Output**
 
 ```shell
+[info] [2021-04-04 21:05:23.045] [T-226232] [logging.cpp::53] [counter-0] 0
 [info] [2021-04-04 21:05:40.122] [T-285088] [logging.cpp::53] [counter-10] 10
 [info] [2021-04-04 21:05:41.133] [T-285088] [logging.cpp::53] [counter-0] 1
 [info] [2021-04-04 21:05:41.133] [T-285088] [logging.cpp::53] [counter-10] 11
