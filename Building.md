@@ -1,5 +1,3 @@
-# Building chainblocks
-
 ## Windows
 
 ### Requirements
