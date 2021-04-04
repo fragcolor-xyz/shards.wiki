@@ -86,3 +86,61 @@ Basically load, define the chain/s, attach them to a node and kick off the runti
 [info] [2021-04-04 19:00:52.054] [T-244992] [logging.cpp::53] [counter] 9
 [info] [2021-04-04 19:00:53.055] [T-244992] [logging.cpp::53] [counter] 10
 ```
+
+### A more complex example
+
+Showing how we mix the Clojure-like language as a template language
+
+**Code**
+
+```clojure
+; define a node
+(defnode main)
+; define a simple hello world looped chain
+(defn make-counter [start]
+  (Chain
+   (str "counter-" start) :Looped
+   ; Setup runs only once at chain start
+   (Setup
+    start >= .counter)
+   ; get counter variable and print
+   .counter (Log)
+   ; increase the counter
+   (Math.Inc .counter)
+   ; notice that Math.Inc will passthrough the value
+   ; so the value will be before increment
+   ; if we wanted to pick up the increment uncomment the next line
+   ; .counter
+   (When (Is (+ start 10)) (Stop))))
+; schedule the chain for exection
+(schedule main (make-counter 0))
+(schedule main (make-counter 10))
+; run the node at 1 second intervals
+(run main 1.0) ; <-- execution will block here
+```
+
+**Output**
+
+```shell
+[info] [2021-04-04 21:05:40.122] [T-285088] [logging.cpp::53] [counter-10] 10
+[info] [2021-04-04 21:05:41.133] [T-285088] [logging.cpp::53] [counter-0] 1
+[info] [2021-04-04 21:05:41.133] [T-285088] [logging.cpp::53] [counter-10] 11
+[info] [2021-04-04 21:05:42.130] [T-285088] [logging.cpp::53] [counter-0] 2
+[info] [2021-04-04 21:05:42.130] [T-285088] [logging.cpp::53] [counter-10] 12
+[info] [2021-04-04 21:05:43.129] [T-285088] [logging.cpp::53] [counter-0] 3
+[info] [2021-04-04 21:05:43.129] [T-285088] [logging.cpp::53] [counter-10] 13
+[info] [2021-04-04 21:05:44.135] [T-285088] [logging.cpp::53] [counter-0] 4
+[info] [2021-04-04 21:05:44.135] [T-285088] [logging.cpp::53] [counter-10] 14
+[info] [2021-04-04 21:05:45.133] [T-285088] [logging.cpp::53] [counter-0] 5
+[info] [2021-04-04 21:05:45.133] [T-285088] [logging.cpp::53] [counter-10] 15
+[info] [2021-04-04 21:05:46.128] [T-285088] [logging.cpp::53] [counter-0] 6
+[info] [2021-04-04 21:05:46.128] [T-285088] [logging.cpp::53] [counter-10] 16
+[info] [2021-04-04 21:05:47.135] [T-285088] [logging.cpp::53] [counter-0] 7
+[info] [2021-04-04 21:05:47.135] [T-285088] [logging.cpp::53] [counter-10] 17
+[info] [2021-04-04 21:05:48.133] [T-285088] [logging.cpp::53] [counter-0] 8
+[info] [2021-04-04 21:05:48.133] [T-285088] [logging.cpp::53] [counter-10] 18
+[info] [2021-04-04 21:05:49.134] [T-285088] [logging.cpp::53] [counter-0] 9
+[info] [2021-04-04 21:05:49.134] [T-285088] [logging.cpp::53] [counter-10] 19
+[info] [2021-04-04 21:05:50.121] [T-285088] [logging.cpp::53] [counter-0] 10
+[info] [2021-04-04 21:05:50.123] [T-285088] [logging.cpp::53] [counter-10] 20
+```
