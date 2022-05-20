@@ -1,3 +1,5 @@
+>**_NOTE:_** The updated version of this page is available [here](https://docs.fragcolor.xyz/contribute/code/building-chainblocks/)
+
 ## Windows
 
 ### Requirements
