@@ -1,3 +1,5 @@
+>**_NOTE:_** The updated version of this page is available [here](https://docs.fragcolor.xyz/blocks/)
+
 Chainblocks wants to be a meta language or a visual language rather then a pure programming language, but to nicely describe
 chains and the data they contain we adopt and write a simple language based on EDN and Clojure.
 Notice that in theory any language can be used, this was just a pragmatic choice.
