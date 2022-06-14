@@ -6,3 +6,12 @@
 ## Agile @Fragcolor
 
 ## Sprint tasks
+
+### Sprint meeting: planning
+
+### Daily standups: discord
+
+### Sprint meeting: review
+
+### Sprint meeting: retrospective
+
